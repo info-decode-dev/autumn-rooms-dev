@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    overflow-x: clip;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    max-width: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    @apply bg-zinc-950 text-zinc-50 antialiased;
+    overflow-x: clip;
+    overflow-y: auto;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-balance;
+  }
+
+  #root {
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .heading-eyebrow {
+    @apply font-heading text-[0.6875rem] font-semibold uppercase tracking-eyebrow text-sky-400/90 sm:text-xs;
+  }
+
+  .heading-title {
+    @apply font-heading text-pretty font-semibold leading-[1.12] tracking-[-0.03em] text-white;
+  }
+
+  .heading-section {
+    @apply heading-title mt-2.5 text-2xl sm:mt-3 sm:text-[1.75rem] md:text-[2rem] lg:leading-[1.1];
+  }
+
+  .heading-display {
+    @apply heading-title text-2xl sm:text-3xl md:text-[2rem];
+  }
+}
